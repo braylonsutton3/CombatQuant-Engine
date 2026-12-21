@@ -1,3 +1,23 @@
+# CombatQuant Studio · Local UI
+
+**Mac quick start** — Download the UI branch ZIP, extract it and open **Launch-CombatQuant.command**. Setup instructions and a one-time fallback for unsigned scripts are in [START-HERE.txt](START-HERE.txt).
+
+Choose or drop one video to start analysis. Switch between synchronized overlay, skeleton and comparison views. Download a single MP4 or a ZIP of all three. The latest 25 runs appear in Recent sessions. All exports persist in ~/Movies/CombatQuant until removed manually. Processing happens on this machine. Use trusted personal recordings only.
+
+### Development
+
+On macOS or Linux with FFmpeg and Python 3.11 or 3.12, activate a virtual environment and run
+
+```sh
+python -m pip install . -r studio/requirements.txt
+python -m unittest discover -s tests -v
+python -m studio.app
+```
+
+The local HTTP server binds exclusively to 127.0.0.1 on a dynamically selected port. No external database, hosted inference or API credentials are needed. CQ_HOME overrides the output directory. CQ_HEADLESS=1 suppresses browser launch. Each session uses a separate output directory. A single worker runs the unmodified CLI and exposes only verified exports. Source copies are removed after each job. Abrupt termination can leave temporary files. The app is intended for a single local user and must not be exposed to the public internet.
+
+Limits include 512 MB per upload and one analysis at a time. Videos are silent. A new clip may take longer than its playback time to process. The launcher needs internet on first use, plus an existing compatible Python and FFmpeg installation. The baseline command-line documentation follows.
+
 # CombatQuant Engine · v0.2.0
 
 Offline video review for one standing athlete. Follow a pose through a recording, isolate it against a dark background, or compare the original and overlay at matching timestamps. All three views share a timeline with the CSV and JSON exports.

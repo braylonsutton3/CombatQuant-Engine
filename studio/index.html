@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CombatQuant · Studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0a0d11;
+        color: #f0f4f7;
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        --mint: #63f2ce;
+        --line: #293039;
+        --dim: #abb6c3;
+      }
+      header,
+      footer {
+        border-bottom: 1px solid var(--line);
+      }
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .wrap,
+      main {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      header .wrap {
+        height: 75px;
+      }
+      .brand {
+        font-size: 19px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+      }
+      .brand span,
+      small {
+        color: var(--mint);
+      }
+      .tag,
+      small,
+      footer {
+        font:
+          12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.07em;
+      }
+      .tag {
+        color: var(--dim);
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: var(--mint);
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+      main {
+        padding: 54px 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 52px);
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+        margin: 10px 0 14px;
+      }
+      p {
+        color: var(--dim);
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+      button,
+      a {
+        border-radius: 9px;
+        border: 1px solid #38414c;
+        background: #1a2028;
+        color: inherit;
+        cursor: pointer;
+        line-height: 1.2;
+        font-family: inherit;
+        padding: 13px 18px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      button:hover,
+      a:hover {
+        border-color: var(--mint);
+      }
+      .primary {
+        background: var(--mint);
+        color: #062921;
+        border: 0;
+      }
+      .primary:hover {
+        background: #99ffdf;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: wait;
+      }
+      .panel {
+        background: #11161d;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        margin: 28px 0 38px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 32px;
+      }
+      #drop {
+        border: 1px dashed #52636d;
+        border-radius: 14px;
+        background:
+          radial-gradient(ellipse at 50% 15%, #17312f, transparent 70%), #0d1319;
+        min-height: 340px;
+        text-align: center;
+        display: grid;
+        place-content: center;
+        gap: 14px;
+        padding: 22px;
+        justify-items: center;
+        cursor: pointer;
+      }
+      #drop.hover {
+        border-color: var(--mint);
+        background: #15312d;
+      }
+      svg {
+        display: block;
+      }
+      #drop p,
+      .desc {
+        font-size: 13px;
+      }
+      #drop h2,
+      #clip {
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      .list {
+        padding: 14px 10px 0 0;
+      }
+      .item {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 19px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item:last-child {
+        border: none;
+      }
+      .item svg {
+        background: #080d13;
+        border-radius: 9px;
+        flex: none;
+        width: 78px;
+        height: 56px;
+      }
+      .item b {
+        font-size: 15px;
+      }
+      #history button {
+        display: flex;
+        justify-content: space-between;
+        text-align: left;
+        width: 100%;
+        background: transparent;
+        border-width: 0 0 1px;
+        border-radius: 0;
+        padding: 17px 0;
+        gap: 14px;
+      }
+      #history button:hover {
+        color: var(--mint);
+      }
+      #history span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #history {
+        margin-top: 12px;
+      }
+      #history small {
+        flex: none;
+      }
+      footer {
+        color: #8795a2;
+        border-top: 1px solid var(--line);
+        border-bottom: 0;
+        padding: 20px 0;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: min(58vh, 640px);
+        background: #030506;
+        border-radius: 12px;
+        margin: 18px 0;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--mint);
+        border-color: #488579;
+        background: #14332d;
+      }
+      progress {
+        width: 100%;
+        accent-color: var(--mint);
+        margin: 20px 0;
+      }
+      #error {
+        color: #ffae92;
+        margin-top: 16px;
+      }
+      #jobs {
+        margin: 16px 0;
+      }
+      #empty {
+        padding: 12px 0;
+      }
+      #clip {
+        font-size: 24px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        main {
+          padding: 30px 0;
+        }
+        #drop {
+          min-height: 268px;
+        }
+        .list {
+          padding: 18px 4px 0;
+        }
+        .item {
+          padding: 12px 0;
+        }
+        .tag {
+          font-size: 10px;
+        }
+        nav button {
+          padding: 10px;
+        }
+        video {
+          height: 46vh;
+        }
+        .brand {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <g
+          id="body"
+          fill="none"
+          stroke="#4e606b"
+          stroke-width="9"
+          stroke-linecap="round"
+        >
+          <path
+            d="M37 18L29 31 19 46M29 31L46 33 55 48M37 18L24 22 14 15M37 18L46 25 55 17"
+          />
+          <circle cx="37" cy="8" r="3" fill="#4e606b" />
+        </g>
+        <g id="pose" stroke-linejoin="round" stroke-width="1.7" fill="none">
+          <path
+            d="M14 15L24 22 35 17 29 31 19 46M35 17L40 18 29 31"
+            stroke="#60f4ce"
+          />
+          <path d="M55 17L46 25 40 18M29 31L46 33 55 48" stroke="#ffb965" />
+          <path
+            stroke="white"
+            stroke-linecap="round"
+            stroke-width="3.5"
+            d="M14 15h.1M24 22h.1M35 17h.1M40 18h.1M29 31h.1M19 46h.1M46 33h.1M55 48h.1M46 25h.1M55 17h.1M37 8h.1"
+          />
+        </g>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap row between">
+        <div class="brand row">
+          <svg width="32" height="32" viewBox="0 0 32 32">
+            <path
+              fill="#63f2ce"
+              d="M9 3h20l-4 7H13L8 22h10l-3 7H4l-4-6zM18 14h8l-3 6 7 9h-9l-6-8z"
+            /></svg
+          >CombatQuant <span>Studio</span>
+        </div>
+        <div class="tag"><i class="dot"></i>LOCAL ENGINE</div>
+      </div>
+    </header>
+    <main>
+      <section id="intro">
+        <small>VIDEO ANALYSIS</small>
+        <h1>Review your movement</h1>
+        <p>Choose one training clip. Get three synchronized views.</p>
+        <div class="grid panel">
+          <div id="drop">
+            <svg
+              viewBox="0 0 56 56"
+              width="54"
+              height="54"
+              fill="none"
+              stroke="#63f2ce"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M28 35V9m-11 11L28 9l11 11M9 33v9q0 5 5 5h28q5 0 5-5v-9"
+              />
+            </svg>
+            <h2>Drop your video here</h2>
+            <button class="primary" id="browse">Choose video</button
+            ><input type="file" id="file" accept=".mp4,.mov,.m4v" hidden />
+            <p>MP4, MOV or M4V · Up to 512 MB</p>
+            <p>Processing starts automatically on this computer.</p>
+          </div>
+          <div class="list">
+            <small>YOUR EXPORTS</small>
+            <div class="item">
+              <svg viewBox="0 0 72 56">
+                <use href="#body" />
+                <use href="#pose" />
+              </svg>
+              <div>
+                <b>Overlay</b>
+                <p class="desc">Joint tracking on your footage</p>
+              </div>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 72 56"><use href="#pose" /></svg>
+              <div>
+                <b>Skeleton</b>
+                <p class="desc">Isolated movement on black</p>
+              </div>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 72 56">
+                <use href="#body" transform="translate(0 14) scale(.5)" />
+                <use href="#body" transform="translate(36 14) scale(.5)" />
+                <use href="#pose" transform="translate(36 14) scale(.5)" />
+                <path stroke="#44505a" d="M36 0V56" />
+              </svg>
+              <div>
+                <b>Side by side</b>
+                <p class="desc">Original and overlay together</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="session" hidden>
+        <div class="row between">
+          <h2 id="clip"></h2>
+          <button id="reset">+ New clip</button>
+        </div>
+        <div class="panel">
+          <div id="busy" role="status">
+            <h2 id="stage"></h2>
+            <progress id="meter"></progress>
+            <p id="detail"></p>
+          </div>
+          <div id="ready" hidden>
+            <div class="row between">
+              <nav>
+                <button>Overlay</button><button>Skeleton</button
+                ><button>Side by side</button>
+              </nav>
+              <p class="desc" id="stats"></p>
+            </div>
+            <video controls playsinline preload="metadata"></video>
+            <div class="row between">
+              <a id="one" download>Download view</a
+              ><a id="all" download class="primary">Download all three ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p id="error" role="alert"></p>
+      <section id="jobs">
+        <h2>Recent sessions</h2>
+        <div id="history"></div>
+      </section>
+      <footer>
+        Saved on this Mac · Movies / CombatQuant &nbsp; · &nbsp; Engine v0.2.0
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        show = (s, v) => ($(s).hidden = !v),
+        label = (s, t) => ($(s).textContent = t);
+      const player = $("video"),
+        tabs = [...document.querySelectorAll("nav button")],
+        views = ["overlay", "skeleton", "comparison"];
+      let timer,
+        base,
+        pending = false,
+        revision = 0;
+      async function api(path, options) {
+        const r = await fetch(path, options);
+        const j = await r
+          .json()
+          .catch(() => ({ error: "Studio could not read this request." }));
+        if (!r.ok) throw Error(j.error || "Session unavailable.");
+        return j;
+      }
+      function home() {
+        revision++;
+        clearTimeout(timer);
+        pending = false;
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        show("#session", false);
+        show("#intro", true);
+        label("#error", "");
+        recent();
+      }
+      function fail(e) {
+        home();
+        label("#error", e.message || "Could not connect to the local engine.");
+      }
+      function switchView(i, first = false) {
+        const t = first ? 0 : player.currentTime,
+          play = !first && !player.paused;
+        tabs.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+        player.onloadedmetadata = () => {
+          player.currentTime = t;
+          if (play) player.play().catch(() => {});
+        };
+        player.src = base + views[i] + ".mp4";
+        $("#one").href = player.src + "?download";
+        label("#one", "Download " + tabs[i].textContent.toLowerCase());
+      }
+      tabs.forEach((b, i) => (b.onclick = () => switchView(i)));
+      async function recent(resume = false) {
+        try {
+          const rows = await api("/sessions");
+          const list = $("#history");
+          list.replaceChildren();
+          if (!rows.length) {
+            list.innerHTML =
+              '<p id="empty">Your processed clips will appear here.</p>';
+            return;
+          }
+          for (const row of rows) {
+            const b = document.createElement("button");
+            const name = document.createElement("span");
+            name.textContent = row.name;
+            const status = document.createElement("small");
+            status.textContent =
+              row.state === "Ready" ? row.frames + " frames  ↗" : row.state;
+            b.append(name, status);
+            b.onclick = () => {
+              if (!pending) watch(row);
+            };
+            list.append(b);
+          }
+          if (resume && !pending && revision === 0) {
+            const live = rows.find(
+              (r) => !["Ready", "Failed"].includes(r.state),
+            );
+            if (live) watch(live);
+          }
+        } catch {
+          label("#history", "Local engine unavailable. Reopen Studio.");
+        }
+      }
+      function start(name) {
+        clearTimeout(timer);
+        revision++;
+        pending = true;
+        player.pause();
+        label("#clip", name);
+        label("#error", "");
+        show("#intro", false);
+        show("#session", true);
+        show("#busy", true);
+        show("#ready", false);
+        show("#reset", false);
+        $("#meter").removeAttribute("value");
+        label("#stage", "Opening clip…");
+        label("#detail", "Keep Studio open while the engine runs.");
+      }
+      function watch(row) {
+        start(row.name);
+        const id = revision;
+        base = "/sessions/" + row.id + "/";
+        async function display(r) {
+          if (id !== revision) return;
+          if (r.state === "Failed") {
+            fail(Error(r.error));
+            return;
+          }
+          if (r.state === "Ready") {
+            pending = false;
+            show("#busy", false);
+            show("#ready", true);
+            show("#reset", true);
+            label("#stats", r.frames + " frames · " + r.tracked + " with pose");
+            $("#all").href = base + "videos.zip";
+            switchView(0, true);
+            recent();
+            return;
+          }
+          label("#stage", r.state + "…");
+          if (r.total) {
+            $("#meter").value = r.current / r.total;
+            label(
+              "#detail",
+              r.current + " of " + r.total + " frames processed",
+            );
+          } else $("#meter").removeAttribute("value");
+          timer = setTimeout(async () => {
+            try {
+              display(await api("/sessions/" + r.id));
+            } catch (e) {
+              if (id === revision) fail(e);
+            }
+          }, 900);
+        }
+        display(row);
+      }
+      async function submit(file) {
+        if (!file || pending) return;
+        if (
+          file.size >= 512 * 1024 * 1024 ||
+          !file.size ||
+          !/[.](mp4|mov|m4v)$/i.test(file.name)
+        ) {
+          fail(Error("Choose a nonempty MOV, MP4 or M4V file under 512 MB."));
+          return;
+        }
+        start(file.name);
+        const data = new FormData();
+        data.append("video", file);
+        try {
+          watch(
+            await api("/sessions", {
+              method: "POST",
+              headers: { "X-Studio": "__TOKEN__" },
+              body: data,
+            }),
+          );
+        } catch (e) {
+          fail(e);
+        }
+      }
+      $("#reset").onclick = home;
+      $("#drop").onclick = (e) => {
+        if (e.target !== $("#file")) $("#file").click();
+      };
+      $("#file").onchange = (e) => {
+        submit(e.target.files[0]);
+        e.target.value = "";
+      };
+      for (const type of ["dragover", "dragleave", "drop"])
+        window.addEventListener(type, (e) => {
+          e.preventDefault();
+          $("#drop").classList.toggle("hover", type === "dragover");
+          if (type === "drop") submit(e.dataTransfer.files[0]);
+        });
+      recent(true);
+    </script>
+  </body>
+</html>

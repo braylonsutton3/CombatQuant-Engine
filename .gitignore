@@ -15,3 +15,6 @@ __pycache__/
 .ruff_cache/
 .codex/
 /tools/
+
+build/
+.studio-env/

@@ -1,0 +1,25 @@
+COMBATQUANT STUDIO   /   MAC QUICK START
+
+1. Extract the entire ZIP in Finder. Move the folder to your home folder.
+2. Double-click Launch-CombatQuant.command. Keep the window open while processing.
+3. Drop a video into the browser. Processing starts immediately.
+4. Switch views or download all three. Each run is also saved in Movies/CombatQuant.
+5. To stop Studio, finish the current session and press Control-C in its Terminal window.
+
+Use Python 3.12 or 3.11 with ffmpeg and ffprobe on your Mac. If the previous
+engine ran on this Mac, these may already be installed. Studio creates its own
+environment in this folder. The first launch downloads dependencies. Subsequent
+launches use the local installation.
+
+The launcher is an unsigned shell script. Review it before running it. If Finder
+won't launch it, open Terminal, type bash followed by a space, drag the .command
+file into Terminal and press Return. If the browser doesn't open automatically,
+use the 127.0.0.1 address printed in Terminal.
+
+Python installers: https://www.python.org/downloads/macos/
+FFmpeg: https://ffmpeg.org/download.html (Homebrew users can use brew install ffmpeg.)
+
+One clip at a time. Keep enough disk space for the input and several exports.
+For a failed job, look in the latest session folder for engine.log.
+To remove a saved run, quit Studio and move its folder to Trash. Each folder
+has a label.txt containing the source filename. Never delete your original video.
