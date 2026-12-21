@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "combatquant"
+version = "0.2.0"
+description = "Single-athlete pose tracking and synchronized motion review"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "av==14.2.0",
+  "mediapipe==0.10.21",
+  "numpy==1.26.4",
+  "opencv-contrib-python==4.11.0.86",
+]
+
+[project.scripts]
+combatquant = "combatquant.__main__:main"
+
+[tool.setuptools]
+packages = ["combatquant"]

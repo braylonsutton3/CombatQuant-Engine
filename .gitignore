@@ -1,0 +1,17 @@
+upload/
+results/
+dist/
+*.mp4
+*.mov
+*.MOV
+*.csv
+metrics.json
+*.bundle
+*.zip
+*.egg-info/
+__pycache__/
+.venv/
+.env*
+.ruff_cache/
+.codex/
+/tools/

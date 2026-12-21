@@ -1,0 +1,20 @@
+name: Verify pipeline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1 libportaudio2
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - name: Exercise installed command outside source checkout
+        run: |
+          cd "$RUNNER_TEMP"
+          ffmpeg -loglevel error -f lavfi -i color=size=360x640:rate=24 -frames:v 8 fixture.mp4
+          combatquant analyze fixture.mp4 -o verified
