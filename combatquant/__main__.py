@@ -11,6 +11,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
+from .continuity import Continuity
 from .media import Encoder, decode, probe
 from .quality import screen
 from .render import render
@@ -31,6 +32,13 @@ def motion(a, b, dt, aspect):
         return None
     delta = (b[BODY, :2] - a[BODY, :2])[valid] * [aspect, 1]
     return float(np.median(np.linalg.norm(delta, axis=1)) / dt)
+
+
+def detect(model, image):
+    result = model.process(cv2.cvtColor(image, cv2.COLOR_BGR2RGB)).pose_landmarks
+    if result is None:
+        return None
+    return np.array([[p.x, p.y, p.z, p.visibility] for p in result.landmark])
 
 
 def analyze(source, out):
@@ -54,6 +62,8 @@ def analyze(source, out):
         table.writerow(
             ["frame", "seconds", "id", "name", "x", "y", "z", "visibility", "usable"]
         )
+        tracker = Continuity()
+        retry = None
         previous = None
         for i, (pts, frame) in enumerate(zip(times, frames, strict=True)):
             small = cv2.resize(
@@ -63,13 +73,19 @@ def analyze(source, out):
                 fy=min(1, 960 / max(w, h)),
                 interpolation=cv2.INTER_AREA,
             )
-            result = pose.process(cv2.cvtColor(small, cv2.COLOR_BGR2RGB)).pose_landmarks
-            points = (
-                None
-                if result is None
-                else np.array([[p.x, p.y, p.z, p.visibility] for p in result.landmark])
-            )
-            points = screen(points, small)
+            raw = screen(detect(pose, small), small)
+            points = tracker.check(raw, small, pts / 1e6)
+            method = "primary"
+            if tracker.shoulders is not None and (points is None or points is not raw):
+                if retry is None:
+                    retry = stack.enter_context(mp.solutions.pose.Pose(
+                        static_image_mode=True, min_detection_confidence=0.32
+                    ))
+                alternative = tracker.recover(small, pts / 1e6, lambda roi: detect(retry, roi))
+                if visible(alternative)[BODY].sum() > visible(points)[BODY].sum():
+                    points = alternative
+                    method = "regional"
+            tracker.remember(points, pts / 1e6)
             valid = visible(points)
             speed = motion(previous, points, (pts - times[i - 1]) / 1e6, w / h)
             previous = points
@@ -88,6 +104,7 @@ def analyze(source, out):
                 {
                     "seconds": pts / 1e6,
                     "detected": points is not None,
+                    "method": method if points is not None else "paused",
                     "visible_body": int(valid[BODY].sum()),
                     "motion_hps": speed,
                 }

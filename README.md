@@ -1,4 +1,4 @@
-# CombatQuant Engine · v0.2.0
+# CombatQuant Engine · v0.2.1 development branch
 
 Offline video review for one standing athlete. Follow a pose through a recording, isolate it against a dark background, or compare the original and overlay at matching timestamps. All three views share a timeline with the CSV and JSON exports.
 
@@ -50,3 +50,9 @@ A partial overlay can contain just the upper body or a supported leg segment. Bo
 2. Process one upright session and one edited or cropped session. Check timing, orientation, re-entry of visible limbs and absence of joints in padding.
 3. Inspect fast motion and occlusion in the comparison video. Record failures separately from detection coverage.
 4. Keep all personal footage and per-frame data outside Git. Use a separate private delivery channel for results.
+
+### Experimental partial tracking
+
+Use baseline/v0.2.0 for stable runs. During a gap of up to 0.8 seconds, the experimental tracker rejects sudden shoulder jumps and suppresses the lower chain when projected torso height collapses. A second detector searches near the last reliable shoulder position. It must recover more supported joints to replace the primary estimate. With a single visible shoulder the retry retains only upper-body observations. Abrupt cuts and deep bends can cause false pauses.
+
+Each timeline entry labels the method as primary, regional or paused. Compare both versions on identical clips before merging. Review the last second of cropped footage for identity switches and confirm full-body outputs remain stable.
